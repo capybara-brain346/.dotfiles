@@ -72,6 +72,17 @@ ZSH_THEME="awesomepanda"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git)
 
+# Homebrew (Apple Silicon: /opt/homebrew, Intel: /usr/local)
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+elif [[ -x /usr/local/bin/brew ]]; then
+  eval "$(/usr/local/bin/brew shellenv zsh)"
+fi
+# Completions for Homebrew-installed tools (herdr, lazygit, ...)
+if (( $+commands[brew] )); then
+  FPATH="$(brew --prefix)/share/zsh/site-functions:$FPATH"
+fi
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
@@ -81,8 +92,12 @@ source $ZSH/oh-my-zsh.sh
 # You may need to manually set your language environment
 # export LANG=en_US.UTF-8
 
-# Preferred editor
-export EDITOR='vim'
+# Preferred editor for local and remote sessions
+if [[ -n $SSH_CONNECTION ]]; then
+  export EDITOR='vim'
+else
+  export EDITOR='nvim'
+fi
 
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
@@ -103,51 +118,44 @@ export EDITOR='vim'
 alias sz="source ~/.zshrc"
 alias prd="pnpm run dev"
 alias v="nvim"
-alias vt="cd ~ && vim me/tasks.txt"
-alias vp="cd ~ && vim me/plan.txt"
+alias vt="cd ~ && nvim me/tasks.txt"
+alias vp="cd ~ && nvim me/plan.txt"
 alias learn="cat ~/me/notes/focusing-unconsious-mind.txt"
-alias ll="ls -l"
+alias ll="ls -lG"
 alias cls="clear"
 
-export CUDA_HOME=/usr
-export PATH=$CUDA_HOME/bin:$PATH
-export LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
-
-. "$HOME/.local/bin/env"
+# User-local binaries (uv/pipx/claude installers drop things here)
+[[ -d "$HOME/.local/bin" ]] && export PATH="$HOME/.local/bin:$PATH"
+[[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
 
 # coding agents
 alias cc="claude"
 alias oc="opencode"
 alias cx="codex"
 
-# PNPM
-export PNPM_HOME="$HOME/.local/share/pnpm"
+# PNPM (macOS default location)
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
-  *:"$PNPM_HOME/bin":*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 
 # Flybase GPU tower
 alias rtx="ssh rtx5090@100.126.57.59"
-alias oc=opencode
-
-# bun completions
-[ -s "/home/capybara/.bun/_bun" ] && source "/home/capybara/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+[[ -d "$BUN_INSTALL/bin" ]] && export PATH="$BUN_INSTALL/bin:$PATH"
+[[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
 
 # vibe kanban
 alias nvb="npx vibe-kanban"
 
-# Superset
-alias ss="./superset-1.18.1-x86_64.AppImage --no-sandbox"
-
 # opencode
-export PATH=/home/capybara/.opencode/bin:$PATH
+[[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"
 
 # Herdr
 alias hr="herdr"
 
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+# Ctrl-S is the tmux/Herdr prefix: stop the terminal from treating it as XOFF
+[[ -t 0 ]] && stty -ixon

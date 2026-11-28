@@ -16,6 +16,7 @@ This repository contains **copies**, not symlinks, of the configuration currentl
 | `vim/.vimrc` | `~/.vimrc` | Vim configuration, separate from Neovim |
 | `tmux/.tmux.conf` | `~/.tmux.conf` | tmux prefix, panes, status bar and TPM |
 | `herdr/config.toml` | `~/.config/herdr/config.toml` | Herdr bindings and appearance |
+| `ghostty/config` | `~/.config/ghostty/config` | Ghostty terminal (macOS): font, theme, Option-as-Alt |
 | `nvim/` | `~/.config/nvim/` | Neovim's current Kickstart/vim.pack config and plugin lock |
 | `pi/agent/settings.json` | `~/.pi/agent/settings.json` | Pi preferences and package declarations |
 | `pi/agent/APPEND_SYSTEM.md` | `~/.pi/agent/APPEND_SYSTEM.md` | Pi global prompt addendum |
@@ -24,6 +25,21 @@ This repository contains **copies**, not symlinks, of the configuration currentl
 | `pi/agent/themes/edgerunners.json` | `~/.pi/agent/themes/edgerunners.json` | Pi color theme |
 
 Also present at the repo root are **older snapshots** (`.zshrc`, `.bashrc`, `.vimrc`, `.tmux.config`, `settings.json`, `keybindings.json`). Do **not** use these for the current setup. The two JSON files are historical VS Code User settings/keybindings; if wanted, inspect them and copy them to `~/.config/Code/User/` on Linux (VS Code locations differ on other platforms). The former root-level `lua/` and `nvim/after/`/`nvim/lua/capybara/` files belonged to older Neovim setups and are not dependencies of the current `nvim/init.lua`.
+
+## macOS quick setup
+
+`shell/.zshrc`, `nvim/`, `herdr/` and `ghostty/` are macOS-ready (Homebrew paths are detected, Linux-only lines removed). On a Mac, symlink instead of copying:
+
+```sh
+brew install neovim node ripgrep fd lazygit tree-sitter-cli pnpm herdr
+brew install --cask ghostty font-jetbrains-mono-nerd-font
+git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
+repo="$HOME/code/.dotfiles"; mkdir -p ~/.config/herdr ~/.config/ghostty
+ln -sfn "$repo/nvim" ~/.config/nvim
+ln -sf "$repo/shell/.zshrc" ~/.zshrc
+ln -sf "$repo/herdr/config.toml" ~/.config/herdr/config.toml
+ln -sf "$repo/ghostty/config" ~/.config/ghostty/config
+```
 
 ## 1. Install applications
 

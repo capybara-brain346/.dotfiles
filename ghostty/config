@@ -1,0 +1,26 @@
+# Ghostty config (macOS) — live location: ~/.config/ghostty/config
+# Reload: Cmd+Shift+,   Docs: https://ghostty.org/docs/config
+
+# Font: installed with `brew install --cask font-jetbrains-mono-nerd-font`
+# (Nerd Font glyphs are used by Neovim's icons and the Oh My Zsh prompt)
+font-family = JetBrainsMono Nerd Font Mono
+font-size = 14
+
+# Matches Herdr's gruvbox theme; Neovim draws transparently on top of it
+theme = Gruvbox Dark Hard
+
+window-padding-x = 8
+window-padding-y = 6
+window-save-state = always
+macos-titlebar-style = tabs
+
+# Let Option act as Alt/Meta so Neovim <M-...>, zsh word motions and
+# Herdr/tmux Alt bindings work. Left only, so right Option still types é, ü...
+macos-option-as-alt = left
+
+shell-integration = zsh
+shell-integration-features = cursor,sudo,title
+
+copy-on-select = clipboard
+mouse-hide-while-typing = true
+confirm-close-surface = false
