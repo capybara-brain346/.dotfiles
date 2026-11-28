@@ -6,8 +6,11 @@
 font-family = JetBrainsMono Nerd Font Mono
 font-size = 14
 
-# Matches Herdr's gruvbox theme; Neovim draws transparently on top of it
+# Gruvbox colors to match Herdr, on a near-black background.
+# #0b0d10 is the same background Neovim's tokyonight overrides use,
+# so the transparent Neovim UI blends into the terminal.
 theme = Gruvbox Dark Hard
+background = #0b0d10
 
 window-padding-x = 8
 window-padding-y = 6
